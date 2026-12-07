@@ -37,7 +37,7 @@ namespace ClinicSystem
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var clinica = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.id == id);
+            var clinica = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.Id == id);
 
             if (clinica == null)
             {
@@ -50,7 +50,7 @@ namespace ClinicSystem
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteClinica(int id)
         {
-            var clinica = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.id == id);
+            var clinica = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.Id == id);
 
             if (clinica == null)
             {
@@ -66,17 +66,17 @@ namespace ClinicSystem
         [HttpPut]
         public async Task<IActionResult> UpdateClinica(int id, Clinica clinicaAtualizada)
         {
-            var clinicaOriginal = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.id == id);
+            var clinicaOriginal = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.Id == id);
 
             if (clinicaOriginal == null)
             {
                 return NotFound();
             }
 
-            clinicaOriginal.nome = clinicaAtualizada.nome;
-            clinicaOriginal.cnpj = clinicaAtualizada.cnpj;
-            clinicaOriginal.endereco = clinicaAtualizada.endereco;
-            clinicaOriginal.telefone = clinicaAtualizada.telefone;
+            clinicaOriginal.Nome = clinicaAtualizada.Nome;
+            clinicaOriginal.Cnpj = clinicaAtualizada.Cnpj;
+            clinicaOriginal.Endereco = clinicaAtualizada.Endereco;
+            clinicaOriginal.Telefone = clinicaAtualizada.Telefone;
 
             return NoContent();
         }
