@@ -52,10 +52,6 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "dependencies": {
-            "Microsoft.AspNetCore.Identity": {
-              "target": "Package",
-              "version": "[2.3.14, )"
-            },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[11.0.0, )"
