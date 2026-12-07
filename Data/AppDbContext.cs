@@ -7,5 +7,6 @@ namespace ClinicSystem.Data
     {
         public AppDbContext(DbContextOptions options) : base(options){}
         public DbSet<Clinica> Clinicas { get; set; }
+        public DbSet<Usuario> Usuarios {get; set; }
     }
 }

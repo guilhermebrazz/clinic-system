@@ -10,10 +10,10 @@ namespace ClinicSystem.Models
     {
         public int Id { get; set; }
         public string Nome { get; set; }
-        public string Senha_hash { get; set; }
-        public Papel Admin { get; set; }
+        public string Senha_hash { get; private set; }
+        public Papel Admin { get; private set; }
         public bool Ativo { get; set; } = true;
-        public int ClinicaId { get; set; }
+        public int ClinicaId { get; private set; }
         public Clinica Clinica { get; set; } = null;
     }
 }
