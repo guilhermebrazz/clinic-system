@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208012424_AdicionaPacientes";
+    public override string LastMigrationId => "20261208234728_DentistaUsuarioRecepcionista";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -97,6 +97,30 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Pacientes");
             });
 
+        modelBuilder.Entity("ClinicSystem.Models.Procedimento", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<int>("ClinicaId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Nome")
+                    .HasColumnType("text");
+
+                b.Property<double>("Valor")
+                    .HasColumnType("double precision");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ClinicaId");
+
+                b.ToTable("Procedimentos");
+            });
+
         modelBuilder.Entity("ClinicSystem.Models.Usuario", b =>
             {
                 var id = b.Property<int>("Id")
@@ -114,6 +138,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("ClinicaId")
                     .HasColumnType("integer");
 
+                b.Property<string>("Email")
+                    .HasColumnType("text");
+
                 b.Property<string>("Nome")
                     .HasColumnType("text");
 
@@ -125,6 +152,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ClinicaId");
 
                 b.ToTable("Usuarios");
+
+                b.UseTptMappingStrategy();
+            });
+
+        modelBuilder.Entity("ClinicSystem.Models.Dentista", b =>
+            {
+                b.HasBaseType("ClinicSystem.Models.Usuario");
+
+                b.Property<string>("Cro")
+                    .HasColumnType("text");
+
+                b.Property<string>("Especialidade")
+                    .HasColumnType("text");
+
+                b.ToTable("Dentistas");
+            });
+
+        modelBuilder.Entity("ClinicSystem.Models.Recepcionista", b =>
+            {
+                b.HasBaseType("ClinicSystem.Models.Usuario");
+
+                b.Property<int>("Turno")
+                    .HasColumnType("integer");
+
+                b.ToTable("Recepcionistas");
             });
 
         modelBuilder.Entity("ClinicSystem.Models.Paciente", b =>
@@ -138,6 +190,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Usuario");
             });
 
+        modelBuilder.Entity("ClinicSystem.Models.Procedimento", b =>
+            {
+                b.HasOne("ClinicSystem.Models.Clinica", "Clinica")
+                    .WithMany()
+                    .HasForeignKey("ClinicaId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Clinica");
+            });
+
         modelBuilder.Entity("ClinicSystem.Models.Usuario", b =>
             {
                 b.HasOne("ClinicSystem.Models.Clinica", "Clinica")
@@ -147,6 +210,24 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Clinica");
+            });
+
+        modelBuilder.Entity("ClinicSystem.Models.Dentista", b =>
+            {
+                b.HasOne("ClinicSystem.Models.Usuario", null)
+                    .WithOne()
+                    .HasForeignKey("ClinicSystem.Models.Dentista", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("ClinicSystem.Models.Recepcionista", b =>
+            {
+                b.HasOne("ClinicSystem.Models.Usuario", null)
+                    .WithOne()
+                    .HasForeignKey("ClinicSystem.Models.Recepcionista", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("ClinicSystem.Models.Clinica", b =>
