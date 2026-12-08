@@ -62,7 +62,7 @@ namespace ClinicSystem.Controllers
             return NoContent();
         }
 
-        [HttpPut]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdatePaciente(int id, Paciente pacienteAtualizado)
         {
             var pacienteOriginal = await _dbContext.Pacientes.FirstOrDefaultAsync(u => u.Id == id);

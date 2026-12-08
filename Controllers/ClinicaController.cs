@@ -63,7 +63,7 @@ namespace ClinicSystem
             return NoContent();
         }
 
-        [HttpPut]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdateClinica(int id, Clinica clinicaAtualizada)
         {
             var clinicaOriginal = await _dbContext.Clinicas.FirstOrDefaultAsync(c => c.Id == id);
