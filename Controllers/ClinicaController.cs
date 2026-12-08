@@ -78,6 +78,8 @@ namespace ClinicSystem
             clinicaOriginal.Endereco = clinicaAtualizada.Endereco;
             clinicaOriginal.Telefone = clinicaAtualizada.Telefone;
 
+            await _dbContext.SaveChangesAsync();
+
             return NoContent();
         }
     }
